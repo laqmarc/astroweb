@@ -22,19 +22,19 @@ links:
     url: "https://studiotycoon.quexulo.cat/"
 images:
   thumbnail:
-    src: "../../public/studiotycoon1.png"
+    src: "/studiotycoon1.png"
     alt: "Studio Tycoon"
   hero:
-    src: "../../public/studiotycoon1.png"
+    src: "/studiotycoon1.png"
     alt: "Studio Tycoon"
   gallery:
-    - src: "../../public/studiotycoon1.png"
+    - src: "/studiotycoon1.png"
       alt: "Studio Tycoon"
       caption: "Studio Tycoon"
-    - src: "../../public/studiotycoon1.png"
+    - src: "/studiotycoon1.png"
       alt: "Studio Tycoon"
       caption: "Studio Tycoon"
-    - src: "../../public/studiotycoon1.png"
+    - src: "/studiotycoon1.png"
       alt: "Studio Tycoon"
       caption: "Studio Tycoon"
 ---

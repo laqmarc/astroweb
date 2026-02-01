@@ -19,13 +19,13 @@ links:
     url: "https://joc.quexulo.cat/"
 images:
   thumbnail:
-    src: "../../public/jocauto.png"
+    src: "/jocauto.png"
     alt: "Automation game"
   hero:
-    src: "../../public/jocauto.png"
+    src: "/jocauto.png"
     alt: "Automation game"
   gallery:
-    - src: "../../public/jocauto.png"
+    - src: "/jocauto.png"
       alt: "Automation game"
       caption: "Automation game"
 ---

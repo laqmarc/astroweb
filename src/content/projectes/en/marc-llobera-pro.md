@@ -21,19 +21,19 @@ links:
     url: "https://marcllobera.pro/"
 images:
   thumbnail:
-    src: "../../public/mll0.png"
+    src: "/mll0.png"
     alt: "Infofilm preview"
   hero:
-    src: "../../public/mll1.png"
+    src: "/mll1.png"
     alt: "Infofilm hero"
   gallery:
-    - src: "../../public/mll1.png"
+    - src: "/mll1.png"
       alt: "Hero layout"
       caption: "Hero layout"
-    - src: "../../public/mll2.png"
+    - src: "/mll2.png"
       alt: "Case layout"
       caption: "Case layout"
-    - src: "../../public/mll3.png"
+    - src: "/mll3.png"
       alt: "Dashboard detail"
       caption: "Modular components"
 ---

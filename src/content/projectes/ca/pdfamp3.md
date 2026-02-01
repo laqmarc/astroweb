@@ -21,19 +21,19 @@ links:
     url: "https://joc.quexulo.cat/"
 images:
   thumbnail:
-    src: "../../public/pdf1.png"
+    src: "/pdf1.png"
     alt: "Convertidor de PDF a MP3"
   hero:
-    src: "../../public/pdf1.png"
+    src: "/pdf1.png"
     alt: "Convertidor de PDF a MP3"
   gallery:
-    - src: "../../public/pdf1.png"
+    - src: "/pdf1.png"
       alt: "Convertidor de PDF a MP3"
       caption: "Convertidor de PDF a MP3"
-    - src: "../../public/pdf2.png"
+    - src: "/pdf2.png"
       alt: "Selecció de fitxer PDF"
       caption: "Selecció de fitxer PDF"
-    - src: "../../public/pdf3.png"
+    - src: "/pdf3.png"
       alt: "Progrés de la conversió"
       caption: "Progrés de la conversió"
 ---

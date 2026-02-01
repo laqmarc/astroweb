@@ -21,19 +21,19 @@ links:
     url: "https://joc.quexulo.cat/"
 images:
   thumbnail:
-    src: "../../public/pdf1.png"
+    src: "/pdf1.png"
     alt: "PDF to MP3 converter"
   hero:
-    src: "../../public/pdf1.png"
+    src: "/pdf1.png"
     alt: "PDF to MP3 converter"
   gallery:
-    - src: "../../public/pdf1.png"
+    - src: "/pdf1.png"
       alt: "PDF to MP3 converter"
       caption: "PDF to MP3 converter"
-    - src: "../../public/pdf2.png"
+    - src: "/pdf2.png"
       alt: "PDF file selection"
       caption: "PDF file selection"
-    - src: "../../public/pdf3.png"
+    - src: "/pdf3.png"
       alt: "Conversion progress"
       caption: "Conversion progress"
 ---

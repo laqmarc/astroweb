@@ -21,19 +21,19 @@ links:
     url: "https://marcllobera.pro/"
 images:
   thumbnail:
-    src: "../../public/mll0.png"
+    src: "/mll0.png"
     alt: "Llum Studio preview"
   hero:
-    src: "../../public/mll1.png"
+    src: "/mll1.png"
     alt: "Llum Studio hero visual"
   gallery:
-    - src: "../../public/mll1.png"
+    - src: "/mll1.png"
       alt: "Layout editorial"
       caption: "Hero editorial amb tipografia expressiva"
-    - src: "../../public/mll2.png"
+    - src: "/mll2.png"
       alt: "Sistema de casos"
       caption: "Sistema de casos i galeries curades"
-    - src: "../../public/mll3.png"
+    - src: "/mll3.png"
       alt: "Detall de dashboard"
       caption: "Components modulars per a contingut viu"
 ---
