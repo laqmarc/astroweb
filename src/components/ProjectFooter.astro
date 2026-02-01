@@ -1,0 +1,17 @@
+---
+const {
+	name = "Marc Llobera",
+	location = "Barcelona",
+} = Astro.props as {
+	name?: string;
+	location?: string;
+	availability?: string;
+};
+---
+
+<footer class="footer">
+	<span>{name} - {new Date().getFullYear()}</span>
+	<div class="meta-list">
+		<span class="pill">{location}</span>
+	</div>
+</footer>

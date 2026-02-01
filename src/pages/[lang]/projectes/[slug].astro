@@ -1,0 +1,338 @@
+---
+import { ViewTransitions } from "astro:transitions";
+import "../../../styles/projectes.css";
+import ProjectFooter from "../../../components/ProjectFooter.astro";
+import ProjectHeader from "../../../components/ProjectHeader.astro";
+import ThemeInitScript from "../../../components/ThemeInitScript.astro";
+import ThemeToggleScript from "../../../components/ThemeToggleScript.astro";
+import { getAllProjects, languages, type Lang, type Project } from "../../../utils/projectes";
+import { navLabels, projectDetailCopy } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+	return getAllProjects().map((project) => ({
+		params: { lang: project.lang, slug: project.slug },
+		props: { project, lang: project.lang },
+	}));
+}
+
+const { project, lang } = Astro.props as { project: Project; lang: Lang };
+const githubUrl = (project as Project & { github?: string }).github;
+const summaryText = project.summary ?? project.description?.[0] ?? "";
+const metaItems = [project.year, project.client, project.location, project.duration].filter(
+	Boolean
+);
+const themeLabels =
+	lang === "en"
+		? {
+			dark: "Dark mode",
+			light: "Light mode",
+			back: "Back to projects",
+		}
+		: {
+			dark: "Mode fosc",
+			light: "Mode clar",
+			back: "Tornar als projectes",
+		};
+const metrics = project.metrics as unknown as {
+	performance: string;
+	accessibility: string;
+	bestPractices: string;
+};
+type DetailCopy = {
+	titleSuffix: string;
+	descriptionLabel: string;
+	tagsLabel: string;
+	stackLabel: string;
+	metricsLabel: string;
+	metricPerformance: string;
+	metricAccessibility: string;
+	metricBestPractices: string;
+	linkLabel: string;
+	galleryEyebrow: string;
+	galleryTitle: string;
+};
+
+const copy = (projectDetailCopy[lang] ?? projectDetailCopy.ca) as unknown as DetailCopy;
+const categoryText = project.category ?? copy.titleSuffix;
+const nav = navLabels[lang] ?? navLabels.ca;
+const languageLinks = languages.map((code) => ({
+	code,
+	href: `/${code}/projectes/${project.slug}`,
+}));
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{project.title} | {copy.titleSuffix}</title>
+		<meta name="description" content={summaryText} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+		/>
+		<ThemeInitScript />
+		<ViewTransitions />
+	</head>
+	<body class="projectes">
+		<div class="page">
+			<ProjectHeader
+				lang={lang}
+				projectsLabel={nav.projects}
+				languageLinks={languageLinks}
+				themeLabels={themeLabels}
+			/>
+
+			<main class="project-detail">
+				<a class="back-link" href={`/${lang}/projectes`}>
+					← {themeLabels.back}
+				</a>
+				<section class="project-hero">
+					<div class="project-hero-text">
+						<p class="eyebrow reveal" style="--delay: 0.05s;">
+							{categoryText}
+						</p>
+						<h1 class="reveal" style="--delay: 0.1s;">{project.title}</h1>
+						{summaryText ? (
+							<p class="lead reveal" style="--delay: 0.18s;">
+								{summaryText}
+							</p>
+						) : null}
+						<span class="tag-list">
+							{project.tags.map((tag) => (
+								<span class="tag">{tag}</span>
+							))}
+						</span>
+						<div class="project-actions reveal" style="--delay: 0.26s;">
+							{project.links[0] ? (
+								<a
+									class="project-link"
+									href={project.links[0].url}
+									rel="noreferrer"
+									target="_blank"
+								>
+									{copy.linkLabel}
+								</a>
+							) : null}
+							{githubUrl ? (
+								<a
+									class="github-link"
+									href={githubUrl}
+									rel="noreferrer"
+									target="_blank"
+									aria-label="GitHub"
+									title="GitHub"
+								>
+									<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+										<path
+											d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.88-.02-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.12-1.52-1.12-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.58 2.36 1.12 2.94.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.74-.1-.26-.45-1.32.1-2.75 0 0 .85-.28 2.8 1.05a9.44 9.44 0 0 1 2.55-.35c.87 0 1.74.12 2.55.35 1.95-1.33 2.8-1.05 2.8-1.05.55 1.43.2 2.49.1 2.75.64.71 1.03 1.62 1.03 2.74 0 3.95-2.34 4.82-4.57 5.08.36.32.69.94.69 1.9 0 1.37-.01 2.47-.01 2.81 0 .26.18.59.69.48A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"
+										/>
+									</svg>
+								</a>
+							) : null}
+						</div>
+						{metaItems.length ? (
+							<div class="project-meta reveal" style="--delay: 0.34s;">
+								{metaItems.map((item) => (
+									<span>{item}</span>
+								))}
+							</div>
+						) : null}
+					</span>
+					<div class="project-hero-media reveal" style="--delay: 0.2s;">
+						<img
+							src={project.images.hero.src}
+							alt={project.images.hero.alt}
+							transition:name={`project-${project.slug}`}
+						/>
+					</div>
+				</section>
+
+				<section class="project-description">
+					<div class="section-title">
+						<h2>{copy.descriptionLabel}</h2>
+					</div>
+					<div class="description-grid">
+						{project.description.map((paragraph) => (
+							<p>{paragraph}</p>
+						))}
+					</div>
+				</section>
+
+				<section class="project-info">
+					<div class="info-card">
+						<h4>{copy.stackLabel}</h4>
+						<div class="tag-list">
+							{project.stack.map((item) => (
+								<span class="tag">{item}</span>
+							))}
+						</div>
+					</div>
+					<div class="info-card">
+						<h4>{copy.metricsLabel}</h4>
+						<div class="metrics-grid">
+							<div class="metric">
+								<strong>{metrics.performance}</strong>
+								<span>{copy.metricPerformance}</span>
+							</div>
+							<div class="metric">
+								<strong>{metrics.accessibility}</strong>
+								<span>{copy.metricAccessibility}</span>
+							</div>
+							<div class="metric">
+								<strong>{metrics.bestPractices}</strong>
+								<span>{copy.metricBestPractices}</span>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="project-gallery" id="gallery">
+					<div class="section-title">
+						<p class="eyebrow">{copy.galleryEyebrow}</p>
+						<h2>{copy.galleryTitle}</h2>
+					</div>
+					<div class="gallery-grid">
+						{project.images.gallery.map((image, index) => (
+							<button
+								type="button"
+								class="gallery-item"
+								data-gallery-item
+								data-index={index}
+								data-src={image.src}
+								data-alt={image.alt}
+								data-caption={image.caption ?? ""}
+							>
+								<img src={image.src} alt={image.alt} loading="lazy" />
+							</button>
+						))}
+					</div>
+					<div class="lightbox" data-lightbox aria-hidden="true">
+						<button
+							type="button"
+							class="lightbox-close"
+							data-lightbox-close
+							aria-label="Close"
+						>
+							X
+						</button>
+						<button
+							type="button"
+							class="lightbox-nav prev"
+							data-lightbox-prev
+							aria-label="Previous"
+						>
+							&lt;
+						</button>
+						<figure class="lightbox-figure">
+							<img class="lightbox-image" alt="" />
+							<figcaption class="lightbox-caption"></figcaption>
+						</figure>
+						<button
+							type="button"
+							class="lightbox-nav next"
+							data-lightbox-next
+							aria-label="Next"
+						>
+							&gt;
+						</button>
+					</div>
+				</section>
+			</main>
+
+			<ProjectFooter />
+		</div>
+	</body>
+</html>
+
+<ThemeToggleScript />
+
+<script is:inline>
+	const initGalleryLightbox = () => {
+		const lightbox = document.querySelector("[data-lightbox]");
+		const items = Array.from(document.querySelectorAll("[data-gallery-item]"));
+		if (!lightbox || lightbox.dataset.bound === "true" || items.length === 0) {
+			return;
+		}
+		lightbox.dataset.bound = "true";
+
+		const image = lightbox.querySelector(".lightbox-image");
+		const caption = lightbox.querySelector(".lightbox-caption");
+		const closeButton = lightbox.querySelector("[data-lightbox-close]");
+		const prevButton = lightbox.querySelector("[data-lightbox-prev]");
+		const nextButton = lightbox.querySelector("[data-lightbox-next]");
+		let currentIndex = 0;
+
+		const update = (index) => {
+			const item = items[index];
+			if (!item || !(image instanceof HTMLImageElement)) {
+				return;
+			}
+			const src = item.getAttribute("data-src") ?? "";
+			const alt = item.getAttribute("data-alt") ?? "";
+			const text = item.getAttribute("data-caption") ?? "";
+			image.src = src;
+			image.alt = alt;
+			if (caption) {
+				caption.textContent = text;
+			}
+			currentIndex = index;
+		};
+
+		const open = (index) => {
+			update(index);
+			lightbox.dataset.open = "true";
+			lightbox.setAttribute("aria-hidden", "false");
+			document.body.classList.add("lightbox-open");
+		};
+
+		const close = () => {
+			lightbox.dataset.open = "false";
+			lightbox.setAttribute("aria-hidden", "true");
+			document.body.classList.remove("lightbox-open");
+		};
+
+		items.forEach((item, index) => {
+			item.addEventListener("click", () => open(index));
+		});
+
+		closeButton?.addEventListener("click", close);
+		lightbox.addEventListener("click", (event) => {
+			if (event.target === lightbox) {
+				close();
+			}
+		});
+
+		prevButton?.addEventListener("click", () => {
+			const nextIndex = (currentIndex - 1 + items.length) % items.length;
+			update(nextIndex);
+		});
+
+		nextButton?.addEventListener("click", () => {
+			const nextIndex = (currentIndex + 1) % items.length;
+			update(nextIndex);
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (lightbox.dataset.open !== "true") {
+				return;
+			}
+			if (event.key === "Escape") {
+				close();
+			}
+			if (event.key === "ArrowLeft") {
+				const nextIndex = (currentIndex - 1 + items.length) % items.length;
+				update(nextIndex);
+			}
+			if (event.key === "ArrowRight") {
+				const nextIndex = (currentIndex + 1) % items.length;
+				update(nextIndex);
+			}
+		});
+	};
+
+	initGalleryLightbox();
+	document.addEventListener("astro:page-load", initGalleryLightbox);
+</script>

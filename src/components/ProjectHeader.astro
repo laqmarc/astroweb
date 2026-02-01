@@ -1,0 +1,63 @@
+---
+type LanguageLink = {
+	code: string;
+	href: string;
+};
+
+type ThemeLabels = {
+	dark: string;
+	light: string;
+};
+
+const {
+	lang,
+	brand = "Marc Llobera",
+	projectsLabel,
+	languageLinks = [],
+	themeLabels = { dark: "Mode fosc", light: "Mode clar" },
+} = Astro.props as {
+	lang: string;
+	brand?: string;
+	projectsLabel: string;
+	languageLinks?: LanguageLink[];
+	themeLabels?: ThemeLabels;
+};
+
+const menuLabel = lang === "en" ? "Menu" : "Menu";
+---
+
+<header class="topbar">
+	<a class="brand" href={`/${lang}/projectes`}>{brand}</a>
+	<button
+		class="menu-toggle"
+		type="button"
+		data-menu-toggle
+		aria-controls="site-nav"
+		aria-expanded="false"
+	>
+		<span class="menu-bars" aria-hidden="true"></span>
+		<span class="sr-only">{menuLabel}</span>
+	</button>
+	<nav class="nav" id="site-nav" data-menu>
+		<a href={`/${lang}/projectes`}>{projectsLabel}</a>
+		<div class="nav-tools">
+			<button
+				class="theme-toggle"
+				type="button"
+				data-theme-toggle
+				data-label-dark={themeLabels.dark}
+				data-label-light={themeLabels.light}
+				aria-pressed="false"
+			>
+				{themeLabels.dark}
+			</button>
+			<div class="lang-switch" aria-label="Idioma">
+				{languageLinks.map((item) => (
+					<a href={item.href} class={item.code === lang ? "active" : ""}>
+						{item.code.toUpperCase()}
+					</a>
+				))}
+			</div>
+		</div>
+	</nav>
+</header>

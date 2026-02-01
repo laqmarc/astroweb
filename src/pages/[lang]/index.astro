@@ -1,0 +1,22 @@
+---
+import { languages, type Lang } from "../../utils/projectes";
+
+export async function getStaticPaths() {
+	return languages.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const target = `/${lang}/projectes`;
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content={`0; url=${target}`} />
+		<link rel="canonical" href={target} />
+		<title>Redirigint...</title>
+	</head>
+	<body>
+		<p>Redirigint...</p>
+	</body>
+</html>

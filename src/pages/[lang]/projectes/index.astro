@@ -1,0 +1,158 @@
+---
+import { ViewTransitions } from "astro:transitions";
+import "../../../styles/projectes.css";
+import ProjectFooter from "../../../components/ProjectFooter.astro";
+import ProjectHeader from "../../../components/ProjectHeader.astro";
+import ThemeInitScript from "../../../components/ThemeInitScript.astro";
+import ThemeToggleScript from "../../../components/ThemeToggleScript.astro";
+import { getProjectsByLang, languages, type Lang } from "../../../utils/projectes";
+import { navLabels, projectDetailCopy, projectListCopy } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+	return languages.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const copy = projectListCopy[lang] ?? projectListCopy.ca;
+const detailCopy = projectDetailCopy[lang] ?? projectDetailCopy.ca;
+const nav = navLabels[lang] ?? navLabels.ca;
+const themeLabels =
+	lang === "en"
+		? { dark: "Dark mode", light: "Light mode" }
+		: { dark: "Mode fosc", light: "Mode clar" };
+const projects = getProjectsByLang(lang);
+const projectCards = projects.map((project) => ({
+	...project,
+	metaLine: [project.client, project.year].filter(Boolean).join(" · "),
+	meta: project.category ?? project.tags?.[0] ?? "",
+}));
+const languageLinks = languages.map((code) => ({
+	code,
+	href: `/${code}/projectes`,
+}));
+const firstProject = projectCards[0];
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{copy.pageTitle} | Portafoli</title>
+		<meta name="description" content={copy.pageLead} />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+		<ThemeInitScript />
+		<ViewTransitions />
+	</head>
+	<body class="projectes" data-lang={lang}>
+		<div class="page">
+			<ProjectHeader
+				lang={lang}
+				projectsLabel={nav.projects}
+				languageLinks={languageLinks}
+				themeLabels={themeLabels}
+			/>
+
+			<main class="projects-page">
+				<section class="projects-intro">
+					<p class="eyebrow reveal" style="--delay: 0.05s;">{copy.pageTitle}</p>
+					<h1 class="reveal" style="--delay: 0.1s;">{copy.introTitle}</h1>
+					<p class="lead reveal" style="--delay: 0.18s;">{copy.pageLead}</p>
+					<p class="projects-note reveal" style="--delay: 0.26s;">
+						{copy.introNote}
+					</p>
+				</section>
+
+				<section class="options" aria-label={copy.pageTitle}>
+					{projectCards.map((project, index) => (
+						<div
+							class={`option${index === 0 ? " active" : ""}`}
+							style={`--optionBackground: url(${project.images.thumbnail.src});`}
+							data-slug={project.slug}
+							data-title={project.title}
+							role="button"
+							tabindex="0"
+							aria-pressed={index === 0 ? "true" : "false"}
+							aria-label={`${nav.projects}: ${project.title}`}
+						>
+							<img
+								class="option-media"
+								src={project.images.thumbnail.src}
+								alt={project.images.thumbnail.alt}
+								loading="lazy"
+								decoding="async"
+								transition:name={`project-${project.slug}`}
+							/>
+							<div class="shadow"></div>
+							<div class="label">
+								<div class="icon">
+									<span>{project.title.slice(0, 1)}</span>
+								</div>
+								<div class="info">
+									<div class="main">{project.title}</div>
+									<div class="sub">{project.metaLine}</div>
+									<div class="meta">{project.meta}</div>
+									<a
+										class="card-eye"
+										href={`/${lang}/projectes/${project.slug}`}
+										aria-label={detailCopy.linkLabel}
+									>
+										<span aria-hidden="true">👁</span>
+									</a>
+								</div>
+							</div>
+						</div>
+					))}
+				</section>
+
+			</main>
+
+			<ProjectFooter />
+		</div>
+	</body>
+</html>
+
+<ThemeToggleScript />
+
+<script is:inline>
+	const initProjectOptions = () => {
+		const container = document.querySelector(".options");
+		if (!container || container.dataset.bound === "true") {
+			return;
+		}
+		container.dataset.bound = "true";
+
+		const setActive = (activeOption) => {
+			const options = container.querySelectorAll(".option");
+			options.forEach((option) => {
+				const isActive = option === activeOption;
+				option.classList.toggle("active", isActive);
+				option.setAttribute("aria-pressed", isActive ? "true" : "false");
+			});
+		};
+
+		container.addEventListener("click", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			const option = target?.closest(".option");
+			if (option) {
+				setActive(option);
+			}
+		});
+
+		container.addEventListener("keydown", (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			const option = target?.closest(".option");
+			if (!option || !(event instanceof KeyboardEvent)) {
+				return;
+			}
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				setActive(option);
+			}
+		});
+	};
+
+	initProjectOptions();
+	document.addEventListener("astro:page-load", initProjectOptions);
+</script>

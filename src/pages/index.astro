@@ -1,17 +1,160 @@
 ---
+type LanguageOption = {
+code: "ca" | "en";
+label: string;
+flag: string;
+};
 
+const languages: LanguageOption[] = [
+{ code: "ca", label: "Catala", flag: "/banderes/ca.png" },
+{ code: "en", label: "English", flag: "/banderes/en.png" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ca">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width" />
+	<title>Marc Llobera</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;600&display=swap" />
+</head>
+
+<body class="prehome">
+	<div id="particles-js" aria-hidden="true"></div>
+	<main class="shell">
+		<section class="hero">
+			<h1>Marc<br /> Llobera</h1>
+		</section>
+		<section class="choices" aria-label="Idiomes">
+			{languages.map((lang) => (
+			<a class={`flag flag-${lang.code}`} href={`/${lang.code}/projectes`}
+				style={`background-image:url('${lang.flag}')`}>
+				<span class="sr-only">{lang.label}</span>
+			</a>
+			))}
+		</section>
+	</main>
+	<script src="/particles.js" is:inline></script>
+	<script src="/particles-init.js" is:inline></script>
+</body>
+
 </html>
+
+<style>
+	@font-face {
+		font-family: "Cube";
+		src: url("/Cube.ttf") format("truetype");
+		font-weight: 400;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	body.prehome {
+		margin: 0;
+		min-height: 100vh;
+		font-family: "Space Grotesk", "Segoe UI", sans-serif;
+		background: #000;
+		color: #1d1e1b;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		position: relative;
+		overflow: hidden;
+	}
+
+	#particles-js {
+		position: fixed;
+		inset: 0;
+		z-index: 2;
+		pointer-events: auto;
+		opacity: 0.9;
+	}
+
+	#particles-js canvas {
+		display: block;
+		pointer-events: auto;
+	}
+
+	.shell {
+		width: min(960px, 100%);
+		display: grid;
+		gap: 32px;
+		text-align: center;
+		position: relative;
+	}
+
+	.hero {
+		position: relative;
+		z-index: 1;
+	}
+
+	h1 {
+		font-family: "Cube", "Fraunces", "Georgia", serif;
+		font-size: 3vw;
+		margin: 0;
+		text-align: center;
+		line-height: 8vw;
+		color: #fff;
+	}
+
+	h1.reveal {
+		margin: 0px;
+	}
+
+	.choices {
+		display: flex;
+		gap: 18px;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		z-index: 3;
+		max-width: 150px;
+		margin: auto;
+		width: 100%;
+	}
+
+	a.flag {
+		max-width: 65px;
+		width: 100%;
+		height: 46px;
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: center;
+		border-radius: 10px;
+		box-shadow: 0 16px 30px rgba(29, 30, 27, 0.16);
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.flag:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 20px 40px rgba(29, 30, 27, 0.22);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		border: 0;
+	}
+
+	@media (max-width: 640px) {
+		.shell {
+			text-align: left;
+		}
+
+
+		h1 {
+			font-size: 5vw;
+			line-height: 16vw;
+		}
+	}
+</style>

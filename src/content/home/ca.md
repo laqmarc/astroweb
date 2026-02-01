@@ -1,0 +1,83 @@
+---
+pageTitle: "Portafoli"
+profile:
+  name: "Marc Llobera"
+  role: "Dissenyador i desenvolupador web"
+  location: "Barcelona, Catalunya"
+  summary: "Creo marques i experiencies digitals que es noten modernes, clares i memorables. M'agrada combinar estrategia, tipografia i codi per convertir una idea en un producte viu."
+  email: "hola@quexulo.cat"
+  availability: "Disponible per projectes selectes 2026"
+  focus:
+    - "Identitat digital"
+    - "Sistemes de disseny"
+    - "Frontend amb Astro"
+    - "Animacio i moviment"
+stats:
+  - label: "Anys creant"
+    value: "+10"
+  - label: "Projectes entregats"
+    value: "+ de 130"
+  - label: "Clients recurrents"
+    value: "14"
+highlights:
+  - "Portafoli modular pensat per creixer"
+  - "Narrativa visual amb ritme i contrast"
+  - "Focus en marques creatives i producte digital"
+hero:
+  eyebrow: "Portafoli digital 2026"
+  suffix: "amb mirada editorial i sensibilitat digital."
+  panelLabel: "Estat creatiu"
+about:
+  eyebrow: "Sobre mi"
+  title: "Una practica que combina estrategia, disseny i codi."
+  body: "Treballo amb equips que volen que la seva presencia digital transmeti caracter i claredat. Prioritzo els detalls que suman: to, ritme visual i una experiencia suau en qualsevol dispositiu."
+  toneTitle: "Com treballo"
+  toneBody: "Colaboro amb estrategues, equips de producte i marques independents. Cada projecte passa per conceptes visuals, iteracions de prototip i un lliurament detallat."
+  toneLink: "Demana un dossier"
+projects:
+  eyebrow: "Projectes"
+  title: "Seleccio d'entregues recents."
+  items:
+    - title: "Llum Studio"
+      description: "Web immersiva per a un estudi de llum i arquitectura, amb transicions suaus i galeria curada."
+      year: "2025"
+      stack:
+        - "Astro"
+        - "GSAP"
+        - "Contentful"
+      link: "https://exemple.com/llum"
+      linkLabel: "Veure cas complet"
+    - title: "Tensio Records"
+      description: "Identitat sonora i landing per a un segell independent. Tipografia expressiva i microinteraccions."
+      year: "2024"
+      stack:
+        - "Astro"
+        - "Vite"
+        - "Cloudinary"
+      link: "https://exemple.com/tensio"
+      linkLabel: "Veure cas complet"
+    - title: "Orbits"
+      description: "Dashboard elegant per a un producte de dades creatives, amb layouts flexibles i temes clars."
+      year: "2024"
+      stack:
+        - "Astro"
+        - "D3"
+        - "Figma"
+      link: "https://exemple.com/orbits"
+      linkLabel: "Veure cas complet"
+    - title: "Mercat Viu"
+      description: "Plataforma per a mercats locals amb focus en usabilitat mobile i jornades de venda."
+      year: "2023"
+      stack:
+        - "Astro"
+        - "Supabase"
+        - "Netlify"
+      link: "https://exemple.com/mercat"
+      linkLabel: "Veure cas complet"
+contact:
+  eyebrow: "Parlem"
+  title: "Busques una veu creativa per al teu proper llanament?"
+  body: "Escriu-me amb una breu descripció del projecte. Respondre en 24-48h."
+  backLabel: "Tornar a dalt"
+  ctaLabel: "Parlem"
+---

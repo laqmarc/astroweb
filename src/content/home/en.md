@@ -1,0 +1,83 @@
+---
+pageTitle: "Portfolio"
+profile:
+  name: "Marc Llobera"
+  role: "Designer and web developer"
+  location: "Barcelona, Catalonia"
+  summary: "I craft brands and digital experiences that feel modern, clear, and memorable. I like blending strategy, typography, and code to turn an idea into a living product."
+  email: "hola@quexulo.cat"
+  availability: "Available for select projects 2026"
+  focus:
+    - "Digital identity"
+    - "Design systems"
+    - "Astro frontend"
+    - "Motion and interaction"
+stats:
+  - label: "Years creating"
+    value: "+10"
+  - label: "Projects delivered"
+    value: "+ de 130"
+  - label: "Repeat clients"
+    value: "14"
+highlights:
+  - "Modular portfolio built to grow"
+  - "Visual narrative with rhythm and contrast"
+  - "Focus on creative brands and digital product"
+hero:
+  eyebrow: "Digital portfolio 2026"
+  suffix: "with an editorial eye and digital sensibility."
+  panelLabel: "Creative status"
+about:
+  eyebrow: "About"
+  title: "A practice that blends strategy, design, and code."
+  body: "I work with teams that want their digital presence to communicate character and clarity. I prioritize the details that add up: tone, visual rhythm, and a smooth experience on any device."
+  toneTitle: "How I work"
+  toneBody: "I collaborate with strategists, product teams, and independent brands. Every project moves through visual concepts, prototype iterations, and a detailed delivery."
+  toneLink: "Request a dossier"
+projects:
+  eyebrow: "Projects"
+  title: "Selection of recent deliveries."
+  items:
+    - title: "Llum Studio"
+      description: "Immersive website for a light and architecture studio, with smooth transitions and a curated gallery."
+      year: "2025"
+      stack:
+        - "Astro"
+        - "GSAP"
+        - "Contentful"
+      link: "https://exemple.com/llum"
+      linkLabel: "View full case"
+    - title: "Tensio Records"
+      description: "Sonic identity and landing page for an independent label. Expressive typography and microinteractions."
+      year: "2024"
+      stack:
+        - "Astro"
+        - "Vite"
+        - "Cloudinary"
+      link: "https://exemple.com/tensio"
+      linkLabel: "View full case"
+    - title: "Orbits"
+      description: "Elegant dashboard for a creative data product, with flexible layouts and light themes."
+      year: "2024"
+      stack:
+        - "Astro"
+        - "D3"
+        - "Figma"
+      link: "https://exemple.com/orbits"
+      linkLabel: "View full case"
+    - title: "Mercat Viu"
+      description: "Platform for local markets with a focus on mobile usability and sales days."
+      year: "2023"
+      stack:
+        - "Astro"
+        - "Supabase"
+        - "Netlify"
+      link: "https://exemple.com/mercat"
+      linkLabel: "View full case"
+contact:
+  eyebrow: "Lets talk"
+  title: "Looking for a creative voice for your next launch?"
+  body: "Email me a short project brief. I reply within 24-48h."
+  backLabel: "Back to top"
+  ctaLabel: "Lets talk"
+---
