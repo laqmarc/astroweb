@@ -1056,7 +1056,7 @@ body.projectes.dark .gallery figure {
 }
 
 .reveal {
-	animation: fadeUp 0.7s ease both;
+	animation: fadeUp 0s ease both;
 	animation-delay: var(--delay, 0s);
 }
 
