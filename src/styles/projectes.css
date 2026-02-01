@@ -102,7 +102,7 @@ body.projectes img {
 
 .topbar {
 	max-width: var(--max-width);
-	margin: 0 auto 48px;
+	margin: 0 auto 10px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -281,7 +281,7 @@ main.projects-page {
 }
 
 .project-detail {
-	gap: 72px;
+	gap: 20px;
 }
 
 .back-link {
@@ -291,6 +291,10 @@ main.projects-page {
 	font-weight: 600;
 	color: var(--muted);
 	text-decoration: none;
+}
+
+h1 {
+	margin: 0px;
 }
 
 .back-link:hover {
@@ -457,7 +461,7 @@ body.projectes.dark .metrics-grid .metric {
 	letter-spacing: 0.2em;
 	font-size: 0.72rem;
 	color: var(--accent-2);
-	margin: 0 0 18px;
+	margin: 0 0 0px;
 }
 
 .meta-list {
@@ -1110,7 +1114,7 @@ body.projectes.dark .gallery figure {
 	.menu-toggle {
 		display: inline-flex;
 		position: relative;
-		z-index: 7;
+		z-index: 99999;
 	}
 
 	.topbar {
@@ -1240,7 +1244,7 @@ body.projectes.dark .gallery figure {
 	}
 
 	.lightbox-nav {
-    top: 18%;
-    z-index: 99999999;
-}
+		top: 18%;
+		z-index: 99999999;
+	}
 }
